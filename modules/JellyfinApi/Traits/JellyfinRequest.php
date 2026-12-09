@@ -107,18 +107,18 @@ trait JellyfinRequest
 
         $this->validateSSL = $this->config['validate_ssl'];
 
-        $this->setRequestHeader('X-Emby-Token', $this->config['token']);
-        $this->setRequestHeader('X-Application', $this->config['application'] ?: 'Laravel Jellyfin / v1.0');
-        $this->setRequestHeader(
-            'X-Emby-Authorization',
-            'MediaBrowser Client="'
-            .$this->config['application']
-            .' CLI", Device="'
-            .$this->config['application']
-            .'-CLI", DeviceId="None", Version="'
-            .$this->config['version']
-            .'"'
-        );
+        $application = $this->config['application'] ?: 'Laravel Jellyfin / v1.0.1';
+
+        $this->setRequestHeader('X-Application', $application);
+        // Jellyfin 12 removed X-Emby-Token / X-Emby-Authorization; only the standard Authorization header is accepted.
+        $this->setRequestHeader('Authorization', sprintf(
+            'MediaBrowser Token="%s", Client="%s", Device="%s", DeviceId="%s", Version="%s"',
+            rawurlencode((string) $this->config['token']),
+            rawurlencode($application.' CLI'),
+            rawurlencode($application.'-CLI'),
+            rawurlencode(md5($application)),
+            rawurlencode((string) $this->config['version']),
+        ));
 
         $this->setOptions($this->config);
     }

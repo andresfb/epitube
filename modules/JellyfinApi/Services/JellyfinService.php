@@ -4,12 +4,16 @@ declare(strict_types=1);
 
 namespace Modules\JellyfinApi\Services;
 
+use Exception;
 use Modules\JellyfinApi\Traits\JellyfinRequest;
 
 final class JellyfinService
 {
     use JellyfinRequest;
 
+    /**
+     * @throws Exception
+     */
     public function __construct(array $config = [])
     {
         // Setting Jellyfin API Credentials
