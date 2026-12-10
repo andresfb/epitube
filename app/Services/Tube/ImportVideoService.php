@@ -45,13 +45,13 @@ final class ImportVideoService
      */
     public function execute(ImportVideoItem $videoItem): int
     {
-        Log::notice("Importing video for file: $videoItem->Path");
+        Log::notice("Importing video for file: {$videoItem->Path}");
 
         $fileInfo = pathinfo($videoItem->Path);
         $fileHash = File::hash($videoItem->Path);
 
         if (Content::isDifferentFileVersion($fileHash, $videoItem->Path)) {
-            Log::notice("Video already imported: $videoItem->Path");
+            Log::notice("Video already imported: {$videoItem->Path}");
 
             $this->parseTags(
                 Content::query()
@@ -70,6 +70,16 @@ final class ImportVideoService
 
         $videoItem = $videoItem->withVideoInfo($videoInfo);
         if (! $this->validate($videoItem)) {
+            return 0;
+        }
+
+        $exists = Content::query()
+            ->where('file_hash', $fileHash)
+            ->exists();
+
+        if ($exists === true) {
+            Log::notice("Video already imported: {$videoItem->Path}");
+
             return 0;
         }
 
