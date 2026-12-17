@@ -18,6 +18,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - Queue-based background processing for video operations
 - MongoDB integration for flexible feed storage
 
+## Laravel Go Migration
+
+A move to Laravel Go is planned after its v1.0 release. Before acting on or revisiting that plan, read `MOVE_TO_GO.md`. It has the research, the package mapping, the gaps, and the pre-migration work (such as moving `Feed` off MongoDB).
+
 ## Architecture & Key Components
 
 ### Core Models
