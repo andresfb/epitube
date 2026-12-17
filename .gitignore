@@ -63,3 +63,5 @@ _ide_helper_models.php
 /.zed
 laradumps.yaml
 /.junie
+
+/.claude/settings.local.json
